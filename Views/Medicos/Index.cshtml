@@ -1,0 +1,48 @@
+@model List<ClinicaVida.Web.Models.Medico>
+@using ClinicaVida.Web.Models
+
+@{
+    ViewData["Title"] = "Médicos";
+    var especialidades = ViewBag.Especialidades as List<Especialidade>;
+}
+
+<h1>Médicos</h1>
+
+<form method="get" asp-action="Index">
+    <label for="especialidadeId">Filtrar por especialidade:</label>
+    <select name="especialidadeId" id="especialidadeId">
+        <option value="">Todas</option>
+        @foreach (var especialidade in especialidades!)
+        {
+            <option value="@especialidade.Id"
+                    selected="@(ViewBag.EspecialidadeId == especialidade.Id)">
+                @especialidade.Nome
+            </option>
+        }
+    </select>
+    <button type="submit">Filtrar</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>CRM</th>
+            <th>Especialidade</th>
+            <th>Detalhes</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var medico in Model)
+        {
+            <tr>
+                <td>@medico.Nome</td>
+                <td>@medico.CRM</td>
+                <td>@especialidades!.FirstOrDefault(e => e.Id == medico.EspecialidadeId)?.Nome</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@medico.Id">Ver detalhes</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,33 @@
+
+@model IEnumerable<ClinicaVida.Web.Models.Especialidade>
+
+@{
+    ViewData["Title"] = "Especialidades";
+    var contagem = (Dictionary<int, int>)ViewBag.MedicosPorEspecialidade;
+}
+
+<h1>Médicos por Especialidade</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Especialidade</th>
+            <th>Quantidade de médicos</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <a asp-controller="Medicos"
+                       asp-action="Index"
+                       asp-route-especialidadeId="@item.Id">
+                        @item.Nome
+                    </a>
+                </td>
+                <td>@contagem[item.Id]</td>
+            </tr>
+        }
+    </tbody>
+</table>
