@@ -10,6 +10,7 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+app.UseStatusCodePagesWithReExecute("/Home/CodigoStatus/{0}");
 app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthorization();

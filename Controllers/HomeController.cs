@@ -16,6 +16,20 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult CodigoStatus(int id)
+    {
+        if (id is < 400 or > 599)
+        {
+            id = StatusCodes.Status404NotFound;
+        }
+
+        Response.StatusCode = id;
+
+        return id == StatusCodes.Status404NotFound
+            ? View("NaoEncontrado")
+            : View("Error", new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {

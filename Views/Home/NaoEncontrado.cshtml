@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Página não encontrada";
+}
+
+<div class="text-center py-5">
+    <h1 class="display-4">404</h1>
+    <p class="lead">A página que você procurou não existe ou foi removida.</p>
+
+    <a class="btn btn-primary" asp-controller="Medicos" asp-action="Index">Ver corpo clínico</a>
+    <button type="button" id="botaoVoltar" class="btn btn-outline-secondary d-none">Voltar</button>
+</div>
+
+@section Scripts {
+    <script>
+        if (document.referrer.startsWith(location.origin) && history.length > 1) {
+            const botao = document.getElementById("botaoVoltar");
+            botao.classList.remove("d-none");
+            botao.addEventListener("click", () => history.back());
+        }
+    </script>
+}
