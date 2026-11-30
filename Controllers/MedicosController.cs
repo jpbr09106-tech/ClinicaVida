@@ -14,7 +14,7 @@ public class MedicosController : Controller
             medicos = medicos.Where(m => m.EspecialidadeId == especialidadeId.Value);
         }
 
-        medicos = medicos.OrderBy(m => m.Nome);
+        medicos = medicos.OrderBy(m => m.Nome.Replace("Dra. ", "").Replace("Dr. ", ""));
 
         ViewBag.Especialidades = ClinicaEmMemoria.Especialidades;
         ViewBag.EspecialidadeId = especialidadeId;
@@ -32,8 +32,8 @@ public class MedicosController : Controller
             return NotFound();
         }
 
-        ViewBag.Especialidade = ClinicaEmMemoria.Especialidades
-            .FirstOrDefault(e => e.Id == medico.EspecialidadeId)?.Nome;
+        medico.Especialidade = ClinicaEmMemoria.Especialidades
+            .FirstOrDefault(e => e.Id == medico.EspecialidadeId);
 
         return View(medico);
     }

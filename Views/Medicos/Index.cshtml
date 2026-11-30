@@ -1,5 +1,4 @@
-@model List<ClinicaVida.Web.Models.Medico>
-@using ClinicaVida.Web.Models
+@model IEnumerable<Medico>
 
 @{
     ViewData["Title"] = "Médicos";
@@ -37,7 +36,7 @@
         {
             <tr>
                 <td>@medico.Nome</td>
-                <td>@medico.CRM</td>
+                <td>@medico.Crm</td>
                 <td>@especialidades!.FirstOrDefault(e => e.Id == medico.EspecialidadeId)?.Nome</td>
                 <td>
                     <a asp-action="Details" asp-route-id="@medico.Id">Ver detalhes</a>
