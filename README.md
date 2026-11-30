@@ -6,12 +6,6 @@ O corpo clínico da Clínica Vida+ fica em memória (`List<T>`), e as telas list
 - Slides da aula: https://josercf.github.io/uninove-2026-2-desenvolvimento-web/aulas-1sem/aulas/aula09.html#/21
 - Roteiro completo do laboratório: https://github.com/josercf/uninove-2026-2-desenvolvimento-web/blob/main/aulas-1sem/labs/aula09-lab/README.md
 
-## Identificação
-
-- Nome completo: _preencher_
-- RA: _preencher_
-- Turma: _preencher_
-
 ## Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (`dotnet --list-sdks` deve listar uma versão 10.x)
